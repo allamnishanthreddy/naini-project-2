@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DriveElite | Interactive Car Gallery</title>
+    <link rel="stylesheet" href="./src/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <header class="navbar">
+        <div class="container flex-row jc-between ai-center">
+            <h1 class="logo">Drive<span>Elite</span></h1>
+            <nav>
+                <ul class="flex-row">
+                    <li><a href="#gallery" class="active">Gallery</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#dsa-demo">DSA Preview</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section id="hero" class="hero">
+            <div class="hero-content container text-center">
+                <h2 class="animate-up">Precision Engineering. <br>Exquisite Style.</h2>
+                <p class="animate-up delay-1">Explore the world's most iconic automobiles in our interactive gallery.
+                </p>
+                <a href="#gallery" class="btn-primary animate-up delay-2">Explore Gallery</a>
+            </div>
+            <div class="hero-overlay"></div>
+        </section>
+
+        <section id="gallery" class="gallery-section container">
+            <div class="section-header text-center">
+                <h3>Our Collection</h3>
+                <div class="line mx-auto"></div>
+            </div>
+
+            <div class="controls-container flex-column ai-center">
+                <div class="filter-group flex-row jc-center wrap">
+                    <button class="filter-btn active" data-filter="all">All</button>
+                    <button class="filter-btn" data-filter="sports">Sports</button>
+                    <button class="filter-btn" data-filter="suv">SUV</button>
+                    <button class="filter-btn" data-filter="electric">Electric</button>
+                    <button class="filter-btn" data-filter="sedan">Sedan</button>
+                </div>
+
+                <div class="search-sort-group flex-row jc-center wrap ai-center">
+                    <div class="search-box">
+                        <input type="text" id="car-search" placeholder="Search for a car...">
+                        <button id="search-btn">Search</button>
+                    </div>
+                    <div class="sort-box">
+                        <select id="car-sort">
+                            <option value="none">Sort By</option>
+                            <option value="price-low">Price: Low to High</option>
+                            <option value="price-high">Price: High to Low</option>
+                            <option value="year-newest">Year: Newest First</option>
+                            <option value="year-oldest">Year: Oldest First</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <div id="car-grid" class="car-grid">
+                <!-- Cars will be injected here -->
+                <div class="loader">Loading our elite collection...</div>
+            </div>
+        </section>
+
+        <section id="dsa-demo" class="dsa-section">
+            <div class="container container-sm text-center">
+                <h3>DSA Integration</h3>
+                <p>Academic Showcase: Sorting, Searching, and Stack/Queue logic in action.</p>
+                <div class="dsa-stats grid-3">
+                    <div class="stat-card">
+                        <h4 id="stat-search-time">1.2ms</h4>
+                        <p>Search Speed</p>
+                    </div>
+                    <div class="stat-card">
+                        <h4 id="stat-sort-algo">Bubble Sort</h4>
+                        <p>Active Algorithm</p>
+                    </div>
+                    <div class="stat-card">
+                        <h4 id="view-stack-count">0</h4>
+                        <p>History Stack</p>
+                    </div>
+                </div>
+                <div class="history-panel glass">
+                    <h4>Recently Viewed (Stack)</h4>
+                    <ul id="view-history" class="list-unstyled">
+                        <li class="placeholder">Your viewing history is empty.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container text-center">
+            <p>&copy; 2026 DriveElite Car Gallery. Academic Project - Status 3 Finalized.</p>
+            <p class="text-muted">Designed with Premium Aesthetics by Naini.</p>
+        </div>
+    </footer>
+
+    <!-- Details Modal -->
+    <div id="car-modal" class="modal">
+        <div class="modal-content glass">
+            <span class="close-modal">&times;</span>
+            <div id="modal-body" class="modal-grid">
+                <!-- Dynamic content -->
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+</body>
+
+</html>
